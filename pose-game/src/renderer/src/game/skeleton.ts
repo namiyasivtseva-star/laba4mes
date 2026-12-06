@@ -3,16 +3,17 @@ export type PartId =
   | 'lUpperArm' | 'lForearm' | 'rUpperArm' | 'rForearm'
   | 'lThigh' | 'lShin' | 'rThigh' | 'rShin'
 
-
+// Поза: id части -> угол поворота в радианах (относительно родителя)
 export type Pose = Record<PartId, number>
 
 interface PartDef {
   id: PartId
   parent: PartId | null
-  pivot: { x: number; y: number }
-  rect: { x: number; y: number; w: number; h: number }
+  pivot: { x: number; y: number } // сустав, в координатах родителя
+  rect: { x: number; y: number; w: number; h: number } // прямоугольник, в координатах самой части
 }
 
+// Родители всегда идут раньше детей
 export const PARTS: PartDef[] = [
   { id: 'hips', parent: null, pivot: { x: 0, y: 0 }, rect: { x: -40, y: -40, w: 80, h: 80 } },
   { id: 'chest', parent: 'hips', pivot: { x: 0, y: -40 }, rect: { x: -40, y: -80, w: 80, h: 80 } },
@@ -43,17 +44,9 @@ export function makePose(overrides: Partial<Pose> = {}): Pose {
   return { ...pose, ...overrides }
 }
 
-const UP: PartId[] = ['chest', 'head']
-export function dirOf(id: PartId):number {
-  return UP.includes(id) ? -Math.PI / 2 : Math.PI/2
-}
+// ---------- Отрисовка ----------
 
-function drawPart(
-  ctx: CanvasRenderingContext2D,
-  id: PartId, 
-  pose: Pose, 
-  fill: string,
-): void {
+function drawPart(ctx: CanvasRenderingContext2D, id: PartId, pose: Pose, fill: string): void {
   const def = BY_ID[id]
   ctx.save()
   ctx.translate(def.pivot.x, def.pivot.y)
@@ -63,33 +56,37 @@ function drawPart(
   ctx.roundRect(def.rect.x, def.rect.y, def.rect.w, def.rect.h, 6)
   ctx.fill()
   ctx.stroke()
-  for (const child of CHILDREN[id]) drawPart(ctx, child, pose, fill) // дети наследуют поворот
+  for (const child of CHILDREN[id]) drawPart(ctx, child, pose, fill)
   ctx.restore()
 }
 
+// (x, y) это центр нижней половины туловища
 export function drawFigure(
   ctx: CanvasRenderingContext2D,
   pose: Pose,
   x: number,
   y: number,
   fill: string,
+  lineWidth = 4
 ): void {
   ctx.save()
   ctx.translate(x, y)
-  ctx.lineWidth = 4
+  ctx.lineWidth = lineWidth
   ctx.lineJoin = 'round'
   ctx.strokeStyle = '#111'
   drawPart(ctx, 'hips', pose, fill)
   ctx.restore()
 }
 
+// ---------- Какая часть под курсором ----------
+
 export function hitTest(
   ctx: CanvasRenderingContext2D,
   pose: Pose,
   x: number,
-  y: number, 
+  y: number,
   mx: number,
-  my: number,
+  my: number
 ): PartId | null {
   let found: PartId | null = null
   ctx.save()
@@ -101,7 +98,7 @@ export function hitTest(
     ctx.rotate(pose[id])
     ctx.beginPath()
     ctx.roundRect(def.rect.x, def.rect.y, def.rect.w, def.rect.h, 6)
-    if (ctx.isPointInPath(mx, my)) found = id
+    if (ctx.isPointInPath(mx, my)) found = id // последняя найденная побеждает (дети сверху)
     for (const child of CHILDREN[id]) visit(child)
     ctx.restore()
   }
@@ -110,27 +107,25 @@ export function hitTest(
   return found
 }
 
-export interface Joint{
+// ---------- Положение суставов на канвасе ----------
+
+export interface Joint {
   x: number
   y: number
-  parentAngle: number
+  parentAngle: number // суммарный поворот всех предков
 }
 
-export function computeJoints(
-  pose: Pose,
-  x: number,
-  y: number
-): Record<PartId, Joint> {
+export function computeJoints(pose: Pose, x: number, y: number): Record<PartId, Joint> {
   const joints = {} as Record<PartId, Joint>
   const worldAngle = {} as Record<PartId, number>
-  for (const p of PARTS){
+  for (const p of PARTS) {
     const parentAngle = p.parent ? worldAngle[p.parent] : 0
-    const origin = p.parent ? joints[p.parent] : {x, y}
+    const origin = p.parent ? joints[p.parent] : { x, y }
     const c = Math.cos(parentAngle)
     const s = Math.sin(parentAngle)
     joints[p.id] = {
-      x:origin.x + c*p.pivot.x - s*p.pivot.y,
-      y:origin.y + s*p.pivot.y + c*p.pivot.y,
+      x: origin.x + c * p.pivot.x - s * p.pivot.y,
+      y: origin.y + s * p.pivot.x + c * p.pivot.y,
       parentAngle
     }
     worldAngle[p.id] = parentAngle + pose[p.id]
@@ -138,14 +133,18 @@ export function computeJoints(
   return joints
 }
 
+// ---------- Совпадение с шаблоном ----------
+
+// Допуск: при отклонении части на столько и больше она даёт 0 очков
 const TOLERANCE = deg(40)
 
+// Разница углов с учётом круга: 359° и 1° отличаются на 2°, а не на 358°
 function angleDiff(a: number, b: number): number {
   const d = a - b
   return Math.abs(Math.atan2(Math.sin(d), Math.cos(d)))
 }
 
-
+// От 0 до 1. Туловище (hips) не считаем: оно не вращается.
 export function matchScore(player: Pose, target: Pose): number {
   const ids = PARTS.filter((p) => p.id !== 'hips').map((p) => p.id)
   let sum = 0

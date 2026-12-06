@@ -1,22 +1,17 @@
-import { contextBridge } from 'electron'
-import { electronAPI } from '@electron-toolkit/preload'
+// Мост между окном игры и main-процессом: в окне доступен только объект window.api
+import { contextBridge, ipcRenderer } from 'electron'
 
-// Custom APIs for renderer
-const api = {}
-
-// Use `contextBridge` APIs to expose Electron APIs to
-// renderer only if context isolation is enabled, otherwise
-// just add to the DOM global.
-if (process.contextIsolated) {
-  try {
-    contextBridge.exposeInMainWorld('electron', electronAPI)
-    contextBridge.exposeInMainWorld('api', api)
-  } catch (error) {
-    console.error(error)
-  }
-} else {
-  // @ts-ignore (define in dts)
-  window.electron = electronAPI
-  // @ts-ignore (define in dts)
-  window.api = api
+const api = {
+  register: (username: string, password: string) =>
+    ipcRenderer.invoke('auth:register', username, password),
+  login: (username: string, password: string) =>
+    ipcRenderer.invoke('auth:login', username, password),
+  logout: () => ipcRenderer.invoke('auth:logout'),
+  submitScore: (level: number, timeMs: number, accuracy: number) =>
+    ipcRenderer.invoke('score:submit', level, timeMs, accuracy),
+  leaderboard: (level: number) => ipcRenderer.invoke('leaderboard:get', level),
+  progress: () => ipcRenderer.invoke('progress:get'),
+  quit: () => ipcRenderer.invoke('app:quit')
 }
+
+contextBridge.exposeInMainWorld('api', api)

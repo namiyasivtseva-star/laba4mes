@@ -1,171 +1,196 @@
-@import './base.css';
+:root {
+  --bg: #fff4dc;
+  --ink: #141414;
+  --yellow: #ffd400;
+  --pink: #ff7eb6;
+  --mint: #7ae7c7;
+  --blue: #8ab4ff;
+  --gray: #6b6b6b;
+  --paper: #ffffff;
+  --border: 4px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-family: 'Rubik', 'Segoe UI', sans-serif;
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.14) 1.6px, transparent 1.6px);
+  background-size: 28px 28px;
   overflow: hidden;
-  background-image: url('./wavy-lines.svg');
-  background-size: cover;
   user-select: none;
 }
 
-code {
-  font-weight: 600;
-  padding: 3px 5px;
-  border-radius: 2px;
-  background-color: var(--color-background-mute);
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    SF Mono,
-    Menlo,
-    Consolas,
-    Liberation Mono,
-    monospace;
-  font-size: 85%;
-}
-
-#app {
+/* ---------- Экран ---------- */
+.screen {
+  height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  margin-bottom: 80px;
+  gap: 18px;
+  padding: 16px;
 }
 
-.logo {
-  margin-bottom: 20px;
-  -webkit-user-drag: none;
-  height: 128px;
-  width: 128px;
-  will-change: filter;
-  transition: filter 300ms;
-}
-
-.logo:hover {
-  filter: drop-shadow(0 0 1.2em #6988e6aa);
-}
-
-.creator {
-  font-size: 14px;
-  line-height: 16px;
-  color: var(--ev-c-text-2);
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.text {
-  font-size: 28px;
-  color: var(--ev-c-text-1);
+.title {
+  margin: 0;
+  font-size: 76px;
+  line-height: 1;
   font-weight: 700;
-  line-height: 32px;
-  text-align: center;
-  margin: 0 10px;
-  padding: 16px 0;
+  text-shadow: 5px 5px 0 var(--yellow);
 }
 
-.tip {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--ev-c-text-2);
-  font-weight: 600;
+.subtitle {
+  margin: 0;
+  font-size: 20px;
 }
 
-.vue {
-  background: -webkit-linear-gradient(315deg, #42d392 25%, #647eff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+h1.page-title {
+  margin: 0;
+  font-size: 40px;
   font-weight: 700;
+  text-shadow: 4px 4px 0 var(--yellow);
 }
 
-.ts {
-  background: -webkit-linear-gradient(315deg, #3178c6 45%, #f0dc4e);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* ---------- Кнопки ---------- */
+.btn {
+  font: inherit;
   font-weight: 700;
-}
-
-.actions {
-  display: flex;
-  padding-top: 32px;
-  margin: -6px;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-}
-
-.action {
-  flex-shrink: 0;
-  padding: 6px;
-}
-
-.action a {
+  font-size: 18px;
+  padding: 10px 24px;
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
   cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  border: 1px solid transparent;
-  text-align: center;
-  font-weight: 600;
-  white-space: nowrap;
-  border-radius: 20px;
-  padding: 0 20px;
-  line-height: 38px;
-  font-size: 14px;
-  border-color: var(--ev-button-alt-border);
-  color: var(--ev-button-alt-text);
-  background-color: var(--ev-button-alt-bg);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
 }
 
-.action a:hover {
-  border-color: var(--ev-button-alt-hover-border);
-  color: var(--ev-button-alt-hover-text);
-  background-color: var(--ev-button-alt-hover-bg);
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
-.versions {
-  position: absolute;
-  bottom: 30px;
-  margin: 0 auto;
-  padding: 15px 0;
-  font-family: 'Menlo', 'Lucida Console', monospace;
-  display: inline-flex;
-  overflow: hidden;
-  align-items: center;
-  border-radius: 22px;
-  background-color: #202127;
-  backdrop-filter: blur(24px);
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
-.versions li {
-  display: block;
-  float: left;
-  border-right: 1px solid var(--ev-c-gray-1);
-  padding: 0 20px;
-  font-size: 14px;
-  line-height: 14px;
-  opacity: 0.8;
-  &:last-child {
-    border: none;
+.btn:focus-visible,
+.input:focus-visible,
+.level-card:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn.pink {
+  background: var(--pink);
+}
+.btn.mint {
+  background: var(--mint);
+}
+.btn.blue {
+  background: var(--blue);
+}
+.btn.white {
+  background: var(--paper);
+}
+.btn.small {
+  font-size: 15px;
+  padding: 6px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn.wide {
+  width: 280px;
+}
+
+/* ---------- Карточки и поля ---------- */
+.card {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 24px 32px;
+}
+
+.input {
+  font: inherit;
+  font-size: 18px;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  user-select: text;
+}
+
+.error {
+  margin: 0;
+  padding: 8px 12px;
+  font-weight: 700;
+  background: #ffd5d5;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+
+/* ---------- Анимации ---------- */
+.fade-enter-active,
+.fade-leave-active {
+  transition:
+    opacity 0.14s,
+    transform 0.14s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.pop {
+  animation: pop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
-@media (max-width: 720px) {
-  .text {
-    font-size: 20px;
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
   }
-}
-
-@media (max-width: 620px) {
-  .versions {
-    display: none;
-  }
-}
-
-@media (max-width: 350px) {
-  .tip,
-  .actions {
-    display: none;
+  .fade-enter-active,
+  .fade-leave-active,
+  .btn {
+    transition: none;
   }
 }

@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package pose;
+
+service Game {
+  rpc Register (AuthRequest) returns (AuthReply);
+  rpc Login (AuthRequest) returns (AuthReply);
+  rpc SubmitScore (ScoreRequest) returns (ScoreReply);
+  rpc GetLeaderboard (LeaderboardRequest) returns (LeaderboardReply);
+  rpc GetProgress (Empty) returns (ProgressReply);
+}
+
+message Empty {}
+
+message AuthRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message AuthReply {
+  string token = 1;
+  string username = 2;
+}
+
+message ScoreRequest {
+  int32 level = 1;
+  int32 time_ms = 2;
+  int32 accuracy = 3;
+}
+
+message ScoreReply {
+  bool is_best = 1;
+  int32 best_ms = 2;
+  int32 rank = 3;
+}
+
+message LeaderboardRequest {
+  int32 level = 1;
+  int32 limit = 2;
+}
+
+message LeaderboardEntry {
+  int32 rank = 1;
+  string username = 2;
+  int32 time_ms = 3;
+}
+
+message LeaderboardReply {
+  repeated LeaderboardEntry entries = 1;
+}
+
+message LevelBest {
+  int32 level = 1;
+  int32 time_ms = 2;
+}
+
+message ProgressReply {
+  repeated LevelBest bests = 1;
+}

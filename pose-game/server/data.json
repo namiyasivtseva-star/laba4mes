@@ -1,0 +1,102 @@
+{
+  "nextId": 3,
+  "users": [
+    {
+      "id": 1,
+      "username": "намыйа",
+      "salt": "5ec1cd96980345e3522ef3e18bab7872",
+      "hash": "2404bb695cf5f9fddccf3f7d9fb1ab48da664bfc24681f89b0b8608552218abb3728911dd9d32f86df2904d5fc14e0c412b5b47439192ddbbba3894f0e6bc718"
+    },
+    {
+      "id": 2,
+      "username": "test1",
+      "salt": "d9e2d4b65b8a4d877f806d788cde428c",
+      "hash": "05d37b9d5afed4dc89e858a2e2650f0ce067b28c5d5bb80c6ea8e64402a408b22e4409dac900c8db7d29d4ab0a9968d6d7f1db7f89ceaefde41a5e3fe4b1864c"
+    }
+  ],
+  "scores": [
+    {
+      "userId": 1,
+      "level": 0,
+      "timeMs": 5552,
+      "accuracy": 90,
+      "at": 1796552768326
+    },
+    {
+      "userId": 1,
+      "level": 1,
+      "timeMs": 13194,
+      "accuracy": 90,
+      "at": 1796552790205
+    },
+    {
+      "userId": 1,
+      "level": 2,
+      "timeMs": 32844,
+      "accuracy": 95,
+      "at": 1796561316027
+    },
+    {
+      "userId": 1,
+      "level": 3,
+      "timeMs": 21324,
+      "accuracy": 90,
+      "at": 1796552862773
+    },
+    {
+      "userId": 1,
+      "level": 4,
+      "timeMs": 27923,
+      "accuracy": 90,
+      "at": 1796552894803
+    },
+    {
+      "userId": 2,
+      "level": 0,
+      "timeMs": 16092,
+      "accuracy": 95,
+      "at": 1796564559677
+    },
+    {
+      "userId": 2,
+      "level": 1,
+      "timeMs": 22889,
+      "accuracy": 95,
+      "at": 1796564585209
+    },
+    {
+      "userId": 2,
+      "level": 2,
+      "timeMs": 68693,
+      "accuracy": 95,
+      "at": 1796564656125
+    },
+    {
+      "userId": 2,
+      "level": 3,
+      "timeMs": 19781,
+      "accuracy": 95,
+      "at": 1796564678606
+    },
+    {
+      "userId": 2,
+      "level": 4,
+      "timeMs": 31179,
+      "accuracy": 95,
+      "at": 1796564712088
+    }
+  ],
+  "sessions": {
+    "a8de0c7cf76e4e17de8b3d0da035c5c0be1392f1cad24d0b": 1,
+    "5ca67e2beab4ba4589005922dddadf664867924c67799a64": 1,
+    "879131a1356254845ceeeb8857a8405efc5fc7549c66a8a3": 1,
+    "0ec30bdb9877d05f543ad53044aec84d1e5c4e1e7855d1dd": 1,
+    "9ed65ae952aa98da483273c1bab453db4430bed3b91da872": 1,
+    "d12110953d497d433340b8980e92c1c19fa2bbb4baa71736": 1,
+    "4acd6b8f92ea1b9756fa20b8a7e3795db7b9152fb79feaaf": 1,
+    "eb7ac9161b288752028cab207894fdc6274ba4604de5a582": 1,
+    "59fd978ab1d5e05d540c4abe08dc10fd5cf4153e2037d3e9": 1,
+    "b03319e80e5ebed2e84a9b6bfdcfda55df4f675dfa1dc080": 1,
+    "c688b131cbffd7f3ab1cb48910d8abc0d88ff7d8a6886951": 2
+  }
+}

@@ -5,10 +5,13 @@ export interface Level {
   pose: Pose
 }
 
+// Чтобы добавить уровень, допишите блок { name, pose } в массив.
+// Не забудьте обновить LEVEL_COUNT в server/src/server.ts.
 export const LEVELS: Level[] = [
   {
-    name: 'Звезда',
+    name: 'Разминка',
     pose: makePose({
+      head: deg(15),
       lUpperArm: deg(90),
       rUpperArm: deg(-90),
       lThigh: deg(20),
@@ -39,6 +42,33 @@ export const LEVELS: Level[] = [
       lShin: deg(-45),
       rThigh: deg(-25),
       rShin: deg(50)
+    })
+  },
+  {
+    name: 'Дерево',
+    pose: makePose({
+      head: deg(-8),
+      lUpperArm: deg(170),
+      lForearm: deg(-20),
+      rUpperArm: deg(-170),
+      rForearm: deg(20),
+      rThigh: deg(-70),
+      rShin: deg(130)
+    })
+  },
+  {
+    name: 'Боец',
+    pose: makePose({
+      head: deg(8),
+      chest: deg(10),
+      lUpperArm: deg(80),
+      lForearm: deg(-90),
+      rUpperArm: deg(-60),
+      rForearm: deg(100),
+      lThigh: deg(35),
+      lShin: deg(-20),
+      rThigh: deg(-30),
+      rShin: deg(25)
     })
   }
 ]
