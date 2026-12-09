@@ -7,6 +7,7 @@ const api = {
   login: (username: string, password: string) =>
     ipcRenderer.invoke('auth:login', username, password),
   logout: () => ipcRenderer.invoke('auth:logout'),
+  restore: () => ipcRenderer.invoke('auth:restore'),
   submitScore: (level: number, timeMs: number, accuracy: number) =>
     ipcRenderer.invoke('score:submit', level, timeMs, accuracy),
   leaderboard: (level: number) => ipcRenderer.invoke('leaderboard:get', level),

@@ -1,7 +1,7 @@
-import { app, ipcMain } from 'electron'
+import { app, ipcMain, safeStorage} from 'electron'
 import * as grpc from '@grpc/grpc-js'
 import * as protoLoader from '@grpc/proto-loader'
-import { readFileSync } from 'node:fs'
+import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import protoPath from '../../resources/game.proto?asset'
 
@@ -21,6 +21,40 @@ type Result<T> = { ok: true; data: T } | { ok: false; error: string }
 
 let client: any
 let token = '' 
+let currentUser = ''
+const sessionFile = (): string => join(app.getPath('userData'), 'session.json')
+
+
+function saveSession(): void{
+  try {
+    const raw = JSON.stringify({token, username: currentUser})
+    const file = safeStorage.isEncryptionAvailable() ? { enc: true, value: safeStorage.encryptString(raw).toString('base64')} : { enc: false, value: raw}
+    writeFileSync(sessionFile(), JSON.stringify(file))
+  } catch {
+    //ну бб чувак
+  }
+}
+
+function loadSession(): {token: string; username: string} | null {
+  try{
+    const file = JSON.parse(readFileSync(sessionFile(), 'utf8')) as {enc:boolean; value: string}
+    const raw = file.enc ? safeStorage.decryptString(Buffer.from(file.value, 'base64')) : file.value
+    const s = JSON.parse(raw) as {token?: string; username?: string}
+    return s.token && s.username ? { token: s.token, username: s.username} : null
+  } catch {
+    return null
+  }
+}
+
+function clearSession(): void {
+  token = ''
+  currentUser = ''
+  try{
+    rmSync(sessionFile(), {force:true})
+  }catch{
+    //error
+  }
+}
 
 function createClient(): void {
   const definition = protoLoader.loadSync(protoPath, { defaults: true, oneofs: true })
@@ -60,6 +94,8 @@ async function run<T>(fn: () => Promise<T>): Promise<Result<T>> {
 async function authenticate(method: 'Register' | 'Login', username: string, password: string) {
   const reply = await call<{ token: string; username: string }>(method, { username, password })
   token = reply.token
+  currentUser = reply.username
+  saveSession()
   return { username: reply.username }
 }
 
@@ -73,7 +109,22 @@ export function registerIpc(): void {
     run(() => authenticate('Login', username, password))
   )
   ipcMain.handle('auth:logout', () => {
-    token = ''
+    clearSession
+  })
+  ipcMain.handle('auth:restore', async (): Promise<Result<{ username: string }>> => {
+    const saved = loadSession()
+    if (!saved) return { ok: false, error: '' }
+    token = saved.token
+    currentUser = saved.username
+    try {
+      await call('GetProgress', {}, true)
+    } catch (e) {
+      if ((e as { code?: number }).code === grpc.status.UNAUTHENTICATED) {
+        clearSession()
+        return { ok: false, error: '' }
+      }
+    }
+    return { ok: true, data: { username: saved.username } }
   })
 
   ipcMain.handle('score:submit', (_e, level: number, timeMs: number, accuracy: number) =>

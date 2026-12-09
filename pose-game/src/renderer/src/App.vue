@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { state } from './store'
+import { computed, onMounted } from 'vue'
+import { state, restoreSession } from './store'
 import AuthScreen from './components/AuthScreen.vue'
 import MenuScreen from './components/MenuScreen.vue'
 import LevelSelect from './components/LevelSelect.vue'
@@ -16,10 +16,18 @@ const screens = {
 }
 
 const current = computed(() => screens[state.screen])
+
+onMounted(async () =>{
+  await restoreSession()
+  state.ready = true
+})
 </script>
 
 <template>
   <Transition name="fade" mode="out-in">
-    <component :is="current" :key="state.screen" />
+    <component :is="current" v-if="state.ready" :key="state.screen" />
+    <div v-else class="screen">
+      <p class="subtitle">Подождите...</p>
+    </div>
   </Transition>
 </template>

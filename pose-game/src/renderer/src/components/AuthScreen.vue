@@ -34,11 +34,6 @@ async function submit(): Promise<void> {
   go('menu')
 }
 
-function playAsGuest(): void {
-  state.user = null
-  state.bests = {}
-  go('menu')
-}
 </script>
 
 <template>

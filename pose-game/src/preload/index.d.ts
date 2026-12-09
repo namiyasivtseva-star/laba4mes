@@ -1,3 +1,5 @@
+import { IpcRenderer } from "@electron-toolkit/preload";
+
 export {}
 
 declare global {
@@ -25,6 +27,7 @@ declare global {
       register(username: string, password: string): Promise<ApiResult<{ username: string }>>
       login(username: string, password: string): Promise<ApiResult<{ username: string }>>
       logout(): Promise<void>
+      restore(): Promise<ApiResult<{ username: string}>>
       submitScore(level: number, timeMs: number, accuracy: number): Promise<ApiResult<SubmitResult>>
       leaderboard(level: number): Promise<ApiResult<LeaderboardEntry[]>>
       progress(): Promise<ApiResult<LevelBest[]>>

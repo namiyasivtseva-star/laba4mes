@@ -4,6 +4,7 @@ export type Screen = 'auth' | 'menu' | 'levels' | 'game' | 'leaderboard'
 
 // Общее состояние приложения: какой экран открыт, кто играет, лучшие времена
 export const state = reactive({
+  ready: false,
   screen: 'auth' as Screen,
   user: null as string | null, // null = игра без входа
   level: 0, // текущий уровень (индекс)
@@ -49,4 +50,13 @@ export async function logout(): Promise<void> {
 // Миллисекунды -> секунды строкой: 12345 -> "12.35"
 export function fmtTime(ms: number, digits = 2): string {
   return (ms / 1000).toFixed(digits)
+}
+
+export async function restoreSession(): Promise<void>{
+  const r = await window.api.restore()
+  if (r.ok){
+    state.user = r.data.username
+    await loadBests()
+    go('menu')
+  }
 }
