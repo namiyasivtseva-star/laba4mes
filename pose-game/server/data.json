@@ -1,5 +1,5 @@
 {
-  "nextId": 3,
+  "nextId": 4,
   "users": [
     {
       "id": 1,
@@ -12,6 +12,12 @@
       "username": "test1",
       "salt": "d9e2d4b65b8a4d877f806d788cde428c",
       "hash": "05d37b9d5afed4dc89e858a2e2650f0ce067b28c5d5bb80c6ea8e64402a408b22e4409dac900c8db7d29d4ab0a9968d6d7f1db7f89ceaefde41a5e3fe4b1864c"
+    },
+    {
+      "id": 3,
+      "username": "попандопало",
+      "salt": "cf02644bccf3c14b65d560bf7f900299",
+      "hash": "50539b6d70f26a713443a19231487d75e403ecd3c9ce40adc18b5305ad3cfd217485b533dc08e772bdb5a827367e247c3927ea8a80926e00b8e1674bc0f3cb40"
     }
   ],
   "scores": [
@@ -84,6 +90,69 @@
       "timeMs": 31179,
       "accuracy": 95,
       "at": 1796564712088
+    },
+    {
+      "userId": 1,
+      "level": 5,
+      "timeMs": 49945,
+      "accuracy": 95,
+      "at": 1796809921766
+    },
+    {
+      "userId": 1,
+      "level": 6,
+      "timeMs": 18017,
+      "accuracy": 85,
+      "at": 1796810099764
+    },
+    {
+      "userId": 1,
+      "level": 7,
+      "timeMs": 46807,
+      "accuracy": 85,
+      "at": 1796810154350
+    },
+    {
+      "userId": 1,
+      "level": 8,
+      "timeMs": 16507,
+      "accuracy": 85,
+      "at": 1796810177957
+    },
+    {
+      "userId": 1,
+      "level": 9,
+      "timeMs": 12481,
+      "accuracy": 85,
+      "at": 1796810196816
+    },
+    {
+      "userId": 1,
+      "level": 10,
+      "timeMs": 21308,
+      "accuracy": 85,
+      "at": 1796810224748
+    },
+    {
+      "userId": 1,
+      "level": 11,
+      "timeMs": 14101,
+      "accuracy": 85,
+      "at": 1796810245536
+    },
+    {
+      "userId": 3,
+      "level": 5,
+      "timeMs": 66497,
+      "accuracy": 95,
+      "at": 1796814348249
+    },
+    {
+      "userId": 3,
+      "level": 6,
+      "timeMs": 23084,
+      "accuracy": 85,
+      "at": 1796814388103
     }
   ],
   "sessions": {
@@ -97,6 +166,8 @@
     "eb7ac9161b288752028cab207894fdc6274ba4604de5a582": 1,
     "59fd978ab1d5e05d540c4abe08dc10fd5cf4153e2037d3e9": 1,
     "b03319e80e5ebed2e84a9b6bfdcfda55df4f675dfa1dc080": 1,
-    "c688b131cbffd7f3ab1cb48910d8abc0d88ff7d8a6886951": 2
+    "c688b131cbffd7f3ab1cb48910d8abc0d88ff7d8a6886951": 2,
+    "c77b7e2c60566f3cfbdb26701057367c92a09fa2516f391d": 1,
+    "3a700d62e7742c7b238f5103e2cac22d2fc4070f78348713": 3
   }
 }

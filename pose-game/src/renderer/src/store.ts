@@ -1,16 +1,15 @@
 import { reactive } from 'vue'
 
-export type Screen = 'auth' | 'menu' | 'levels' | 'game' | 'leaderboard'
+export type Screen = 'auth' | 'menu' | 'levels' | 'game' | 'leaderboard' | 'memory'
 
-// Общее состояние приложения: какой экран открыт, кто играет, лучшие времена
 export const state = reactive({
   ready: false,
   screen: 'auth' as Screen,
-  user: null as string | null, // null = игра без входа
-  level: 0, // текущий уровень (индекс)
-  lbLevel: 0, // уровень, открытый в рейтинге
-  lbFrom: 'menu' as 'menu' | 'levels', // куда вернуться из рейтинга
-  bests: {} as Record<number, number> // лучшие времена игрока, мс
+  user: null as string | null, 
+  level: 0,
+  lbLevel: 0, 
+  lbFrom: 'menu' as 'menu' | 'levels', 
+  bests: {} as Record<number, number> 
 })
 
 export function go(screen: Screen): void {
@@ -47,7 +46,6 @@ export async function logout(): Promise<void> {
   go('auth')
 }
 
-// Миллисекунды -> секунды строкой: 12345 -> "12.35"
 export function fmtTime(ms: number, digits = 2): string {
   return (ms / 1000).toFixed(digits)
 }

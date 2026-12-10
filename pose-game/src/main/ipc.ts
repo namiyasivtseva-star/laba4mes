@@ -5,7 +5,7 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import protoPath from '../../resources/game.proto?asset'
 
-const DEFAULT_ADDRESS = 'localhost:50051'
+const DEFAULT_ADDRESS = '10.248.42.247:50051'
 
 function serverAddress(): string {
   if (process.env.POSE_SERVER) return process.env.POSE_SERVER

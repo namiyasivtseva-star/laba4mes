@@ -5,7 +5,7 @@ import * as path from 'node:path'
 import * as db from './db'
 
 const PORT = process.env.PORT ?? '50051'
-const LEVEL_COUNT = 5 
+const LEVEL_COUNT = 12 
 const MIN_ACCURACY = 80
 
 const PROTO_PATH = path.join(__dirname, '..', '..', 'resources', 'game.proto')

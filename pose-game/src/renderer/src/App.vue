@@ -6,13 +6,15 @@ import MenuScreen from './components/MenuScreen.vue'
 import LevelSelect from './components/LevelSelect.vue'
 import GameScreen from './components/GameScreen.vue'
 import Leaderboard from './components/Leaderboard.vue'
+import MemoryScreen from './components/MemoryScreen.vue'
 
 const screens = {
   auth: AuthScreen,
   menu: MenuScreen,
   levels: LevelSelect,
   game: GameScreen,
-  leaderboard: Leaderboard
+  leaderboard: Leaderboard,
+  memory: MemoryScreen
 }
 
 const current = computed(() => screens[state.screen])

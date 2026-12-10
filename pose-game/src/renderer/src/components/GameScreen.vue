@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { computeJoints, drawFigure, hitTest, makePose, matchScore, type PartId } from '../game/skeleton'
-import { LEVELS } from '../game/levels'
+import { LEVELS, nextInKind } from '../game/levels'
 import { fmtTime, go, openLeaderboard, state, submitResult } from '../store'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
@@ -108,7 +108,8 @@ function startLevel(i: number): void {
 
 const restart = (): void => startLevel(levelIndex.value)
 const nextLevel = (): void => {
-  if (levelIndex.value < LEVELS.length - 1) startLevel(levelIndex.value + 1)
+  const n = nextInKind(levelIndex.value)
+  if (n !== null) startLevel(n)
 }
 
 function mousePos(e: MouseEvent): { x: number; y: number } {
@@ -222,7 +223,7 @@ onUnmounted(() => {
 
           <div class="buttons">
             <button class="btn" @click="restart">Заново</button>
-            <button v-if="levelIndex < LEVELS.length - 1" class="btn mint" @click="nextLevel">
+            <button v-if="nextInKind(levelIndex) !== null" class="btn mint" @click="nextLevel">
               Дальше
             </button>
             <button v-else class="btn mint" @click="go('levels')">К уровням</button>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { LEVELS } from '../game/levels'
+import { LEVELS, MEMORY_START } from '../game/levels'
 import { fmtTime, go, state } from '../store'
 
 const entries = ref<LeaderboardEntry[]>([])
@@ -30,15 +30,12 @@ onMounted(() => load(state.lbLevel))
     <h1 class="page-title">Рейтинг по времени</h1>
 
     <div class="tabs">
-      <button
-        v-for="(lvl, i) in LEVELS"
-        :key="i"
-        class="tab"
-        :class="{ active: state.lbLevel === i }"
-        @click="load(i)"
-      >
-        {{ i + 1 }}. {{ lvl.name }}
-      </button>
+      <template v-for="(lvl, i) in LEVELS" :key="i">
+        <div v-if="i === MEMORY_START" class="break"/>
+        <button class = "tab" :class="{active:state.lbLevel===i}" @clicl="load(i)">
+          {{ i+1 }}. {{ lvl.name }}
+        </button> 
+      </template>
     </div>
 
     <div class="card board">
@@ -83,13 +80,13 @@ onMounted(() => load(state.lbLevel))
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  max-width: 760px;
+  max-width: 900px;
 }
 .tab {
   font: inherit;
   font-weight: 700;
-  font-size: 16px;
-  padding: 7px 14px;
+  font-size: 15px;
+  padding: 7px 10px;
   background: var(--paper);
   border: 3px solid var(--ink);
   border-radius: 10px;
@@ -158,5 +155,9 @@ tr.me {
   flex-direction: column;
   align-items: center;
   gap: 14px;
+}
+.break {
+  flex-basis: 100%;
+  height: 0;
 }
 </style>
