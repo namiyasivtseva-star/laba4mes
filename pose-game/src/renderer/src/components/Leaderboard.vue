@@ -32,7 +32,7 @@ onMounted(() => load(state.lbLevel))
     <div class="tabs">
       <template v-for="(lvl, i) in LEVELS" :key="i">
         <div v-if="i === MEMORY_START" class="break"/>
-        <button class = "tab" :class="{active:state.lbLevel===i}" @clicl="load(i)">
+        <button class = "tab" :class="{active:state.lbLevel===i}" @click="load(i)">
           {{ i+1 }}. {{ lvl.name }}
         </button> 
       </template>
