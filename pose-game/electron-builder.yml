@@ -1,5 +1,5 @@
 appId: com.electron.app
-productName: pose-game
+productName: CopyCat!
 directories:
   buildResources: build
 files:
@@ -13,7 +13,7 @@ files:
 asarUnpack:
   - resources/**
 win:
-  executableName: pose-game
+  executableName: CopyCat!
   target: portable
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
