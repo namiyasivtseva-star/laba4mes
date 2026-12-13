@@ -1,5 +1,5 @@
 {
-  "name": "pose-server",
+  "name": "CopyCat!",
   "version": "1.0.0",
   "private": true,
   "description": "gRPC-сервер для игры: вход, регистрация, рейтинг",

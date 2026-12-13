@@ -2,33 +2,29 @@ import { app, ipcMain, safeStorage} from 'electron'
 import * as grpc from '@grpc/grpc-js'
 import * as protoLoader from '@grpc/proto-loader'
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import protoPath from '../../resources/game.proto?asset'
+import * as dgram from 'node:dgram'
+import * as os from 'node:os'
 
-const DEFAULT_ADDRESS = '10.248.42.247:50051'
-
-function serverAddress(): string {
-  if (process.env.POSE_SERVER) return process.env.POSE_SERVER
-  try {
-    const text = readFileSync(join(dirname(process.execPath), 'server.txt'), 'utf8').trim()
-    if (text) return text
-  } catch {
-  }
-  return DEFAULT_ADDRESS
-}
+const DEFAULT_ADDRESS = 'localhost:50051'
+const DISCOVERY_PORT = 50052
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string }
 
 let client: any
 let token = '' 
 let currentUser = ''
+let ready: Promise<void> = Promise.resolve()
 const sessionFile = (): string => join(app.getPath('userData'), 'session.json')
 
 
 function saveSession(): void{
   try {
     const raw = JSON.stringify({token, username: currentUser})
-    const file = safeStorage.isEncryptionAvailable() ? { enc: true, value: safeStorage.encryptString(raw).toString('base64')} : { enc: false, value: raw}
+    const file = safeStorage.isEncryptionAvailable()
+     ? { enc: true, value: safeStorage.encryptString(raw).toString('base64')}
+      : { enc: false, value: raw}
     writeFileSync(sessionFile(), JSON.stringify(file))
   } catch {
     //ну бб чувак
@@ -38,7 +34,9 @@ function saveSession(): void{
 function loadSession(): {token: string; username: string} | null {
   try{
     const file = JSON.parse(readFileSync(sessionFile(), 'utf8')) as {enc:boolean; value: string}
-    const raw = file.enc ? safeStorage.decryptString(Buffer.from(file.value, 'base64')) : file.value
+    const raw = file.enc
+     ? safeStorage.decryptString(Buffer.from(file.value, 'base64'))
+      : file.value
     const s = JSON.parse(raw) as {token?: string; username?: string}
     return s.token && s.username ? { token: s.token, username: s.username} : null
   } catch {
@@ -56,13 +54,54 @@ function clearSession(): void {
   }
 }
 
-function createClient(): void {
-  const definition = protoLoader.loadSync(protoPath, { defaults: true, oneofs: true })
-  const proto = grpc.loadPackageDefinition(definition) as any
-  client = new proto.pose.Game(serverAddress(), grpc.credentials.createInsecure())
+function broadcasts(): string[]{
+    const list = ['255.255.255.255', '127.0.0.1']
+  for (const i of Object.values(os.networkInterfaces()).flat()) {
+    if (!i || i.family !== 'IPv4' || i.internal) continue
+    const ip = i.address.split('.').map(Number)
+    const mask = i.netmask.split('.').map(Number)
+    list.push(ip.map((b, k) => b | (~mask[k] & 255)).join('.'))
+  }
+  return list
 }
 
-function call<T>(method: string, request: object, withAuth = false): Promise<T> {
+function discoverServer(timeoutMs = 1500): Promise<string | null> {
+  return new Promise((resolve) => {
+    const sock = dgram.createSocket('udp4')
+    function done(addr: string | null): void {
+      clearTimeout(timer)
+      try {
+        sock.close()
+      } catch {
+        // уже закрыт
+      }
+      resolve(addr)
+    }
+    const timer = setTimeout(() => done(null), timeoutMs)
+    sock.on('error', () => done(null))
+    sock.on('message', (msg, rinfo) => {
+      const m = /^POSE_SERVER:(\d+)$/.exec(msg.toString())
+      if (m) done(rinfo.address + ':' + m[1])
+    })
+    sock.bind(() => {
+      sock.setBroadcast(true)
+      for (const addr of broadcasts()) sock.send('POSE_DISCOVER', DISCOVERY_PORT, addr, () => {})
+    })
+  })
+}
+
+async function resolveAddress(): Promise<string> {
+  return (await discoverServer()) ?? DEFAULT_ADDRESS
+}
+
+async function createClient(): Promise<void> {
+  const definition = protoLoader.loadSync(protoPath, { defaults: true, oneofs: true })
+  const proto = grpc.loadPackageDefinition(definition) as any
+  client = new proto.pose.Game(await resolveAddress(), grpc.credentials.createInsecure())
+}
+
+async function call<T>(method: string, request: object, withAuth = false): Promise<T> {
+  await ready
   return new Promise((resolve, reject) => {
     const metadata = new grpc.Metadata()
     if (withAuth && token) metadata.set('authorization', token)
@@ -100,7 +139,7 @@ async function authenticate(method: 'Register' | 'Login', username: string, pass
 }
 
 export function registerIpc(): void {
-  createClient()
+  ready = createClient()
 
   ipcMain.handle('auth:register', (_e, username: string, password: string) =>
     run(() => authenticate('Register', username, password))

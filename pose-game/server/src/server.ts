@@ -1,10 +1,12 @@
-
 import * as grpc from '@grpc/grpc-js'
 import * as protoLoader from '@grpc/proto-loader'
 import * as path from 'node:path'
 import * as db from './db'
+import * as os from 'node:os'
+import * as dgram from 'node:dgram'
 
 const PORT = process.env.PORT ?? '50051'
+const DISCOVERY_PORT = 50052 //UPD
 const LEVEL_COUNT = 12 
 const MIN_ACCURACY = 80
 
@@ -98,3 +100,18 @@ server.bindAsync(`0.0.0.0:${PORT}`, grpc.ServerCredentials.createInsecure(), (er
   server.start()
   console.log(`Сервер игры запущен на порту ${port}`)
 })
+
+const discovery = dgram.createSocket({type: 'udp4', reuseAddr: true})
+discovery.on('message',  (msg, rinfo) => {
+  if(msg.toString() == 'POSE_DISCOVER'){
+    discovery.send('POSE_SERVER:' + PORT, rinfo.port, rinfo.address)
+  }
+})
+discovery.on('error', (e)=>console.error('Bro btuuhhh:', e.message))
+discovery.bind(DISCOVERY_PORT)
+
+for (const i of Object.values(os.networkInterfaces()).flat()){
+  if (i && i.family === 'IPv4' && !i.internal){
+    console.log('Gaddamn: ' + i.address + ':' +PORT)
+  }
+}
