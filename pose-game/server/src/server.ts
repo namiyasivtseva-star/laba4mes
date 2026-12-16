@@ -97,17 +97,16 @@ server.bindAsync(`0.0.0.0:${PORT}`, grpc.ServerCredentials.createInsecure(), (er
     console.error('Не удалось запустить сервер:', err.message)
     process.exit(1)
   }
-  server.start()
   console.log(`Сервер игры запущен на порту ${port}`)
 })
 
 const discovery = dgram.createSocket({type: 'udp4', reuseAddr: true})
 discovery.on('message',  (msg, rinfo) => {
-  if(msg.toString() == 'POSE_DISCOVER'){
+  if(msg.toString().trim() == 'POSE_DISCOVER'){
     discovery.send('POSE_SERVER:' + PORT, rinfo.port, rinfo.address)
   }
 })
-discovery.on('error', (e)=>console.error('Bro btuuhhh:', e.message))
+discovery.on('error', (e)=>console.error('Не получилось подключиться к :', e.message))
 discovery.bind(DISCOVERY_PORT)
 
 for (const i of Object.values(os.networkInterfaces()).flat()){

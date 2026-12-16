@@ -148,7 +148,7 @@ export function registerIpc(): void {
     run(() => authenticate('Login', username, password))
   )
   ipcMain.handle('auth:logout', () => {
-    clearSession
+    clearSession()
   })
   ipcMain.handle('auth:restore', async (): Promise<Result<{ username: string }>> => {
     const saved = loadSession()

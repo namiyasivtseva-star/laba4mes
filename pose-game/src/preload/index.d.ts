@@ -1,5 +1,3 @@
-import { IpcRenderer } from "@electron-toolkit/preload";
-
 export {}
 
 declare global {

@@ -25,10 +25,10 @@ function play(i: number): void {
     <h1 class="page-title">Выберите уровень</h1>
 
     <div class="tabs">
-      <button class="tab" :class="{ active: tab === 'normal' }" @click="tab = 'normal'">
+      <button class="btnclik" :class="{ active: tab === 'normal' }" @click="tab = 'normal'">
         Обычные
       </button>
-      <button class="tab" :class="{ active: tab === 'memory' }" @click="tab = 'memory'">
+      <button class="btnclik" :class="{ active: tab === 'memory' }" @click="tab = 'memory'">
         На память
       </button>
     </div>
@@ -75,17 +75,8 @@ function play(i: number): void {
   display: flex;
   gap: 10px;
 }
-.tab {
-  font: inherit;
-  font-weight: 700;
-  font-size: 18px;
-  padding: 8px 22px;
-  background: var(--paper);
-  border: 3px solid var(--ink);
-  border-radius: 10px;
-  cursor: pointer;
-}
-.tab.active {
+
+.btnclik.active {
   background: var(--yellow);
   box-shadow: 3px 3px 0 var(--ink);
 }

@@ -105,6 +105,39 @@ h1.page-title {
   box-shadow: 4px 4px 0 var(--ink);
 }
 
+.btnclik {
+  font: inherit;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 10px 24px;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    background-color 0.08s;
+}
+
+.btnclik:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.btnclik:active {
+  background: var(--yellow);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btnclik:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
 .btn.pink {
   background: var(--pink);
 }
@@ -184,13 +217,3 @@ h1.page-title {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pop {
-    animation: none;
-  }
-  .fade-enter-active,
-  .fade-leave-active,
-  .btn {
-    transition: none;
-  }
-}

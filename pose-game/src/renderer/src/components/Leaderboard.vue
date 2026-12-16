@@ -32,7 +32,7 @@ onMounted(() => load(state.lbLevel))
     <div class="tabs">
       <template v-for="(lvl, i) in LEVELS" :key="i">
         <div v-if="i === MEMORY_START" class="break"/>
-        <button class = "tab" :class="{active:state.lbLevel===i}" @click="load(i)">
+        <button class = "btnclik" :class="{active:state.lbLevel===i}" @click="load(i)">
           {{ i+1 }}. {{ lvl.name }}
         </button> 
       </template>
@@ -80,19 +80,14 @@ onMounted(() => load(state.lbLevel))
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  max-width: 900px;
 }
-.tab {
-  font: inherit;
-  font-weight: 700;
+.tabs .btnclik {
   font-size: 15px;
   padding: 7px 10px;
-  background: var(--paper);
   border: 3px solid var(--ink);
   border-radius: 10px;
-  cursor: pointer;
 }
-.tab.active {
+.tabs .btnclik.active{
   background: var(--yellow);
   box-shadow: 3px 3px 0 var(--ink);
 }

@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import '@fontsource/rubik/cyrillic-500.css'
 import '@fontsource/rubik/cyrillic-700.css'
 import '@fontsource/rubik/latin-500.css'
