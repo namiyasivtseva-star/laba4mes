@@ -4,5 +4,5 @@ out
 .DS_Store
 .eslintcache
 *.log*
-data.json
-data.json.tmp
+server/data.json
+server/data.json.tmp

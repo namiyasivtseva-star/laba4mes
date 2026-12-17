@@ -255,7 +255,6 @@ onUnmounted(() => {
               <button class="btn small" @click="sendResult">Отправить ещё раз</button>
             </div>
           </template>
-          <p v-else class="info">Войдите в аккаунт, чтобы попасть в рейтинг</p>
 
           <div class="buttons">
             <button class="btn" @click="restart">Заново</button>
